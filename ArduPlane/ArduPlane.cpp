@@ -317,8 +317,41 @@ extern AP_IOMCU iomcu;
 
 void Plane::one_second_loop()
 {
-    // make it possible to change control channel ordering at runtime
+        // make it possible to change control channel ordering at runtime
     set_control_channels();
+    static bool otb_init_attempted = false;
+
+    if (!otb_init_attempted) {
+        otb_init_attempted = true;   // only try once per boot
+        if (otb.init(0)) {
+            gcs().send_text(MAV_SEVERITY_INFO, "OTB: init OK on CAN0");
+        } else {
+            gcs().send_text(MAV_SEVERITY_WARNING, "OTB: init FAILED on CAN0");
+        }
+    }
+
+    if (otb.is_initialized()) {
+#if 0
+        otb.arm();
+        gcs().send_text(MAV_SEVERITY_INFO, "OTB: UPDATING");
+#endif
+        otb.update();
+    } else {
+        // FOR DEBUG
+        #if 0
+        gcs().send_text(MAV_SEVERITY_INFO, "ONE SEC");
+        if (!otb_init_attempted) {
+            
+
+            if (otb.init(0)) {
+                gcs().send_text(MAV_SEVERITY_INFO, "OTB: init OK on CAN0");
+                otb_init_attempted = true;   // only try once per boot
+            } else {
+                gcs().send_text(MAV_SEVERITY_WARNING, "OTB: init FAILED on CAN0");
+            }
+        }
+        #endif
+    }
 
 #if HAL_WITH_IO_MCU
     iomcu.setup_mixing(&rcmap, g.override_channel.get(), g.mixing_gain, g2.manual_rc_mask);

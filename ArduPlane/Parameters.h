@@ -357,7 +357,24 @@ public:
         k_param_acro_yaw_rate,
         k_param_takeoff_throttle_max_t,
         k_param_autotune_options,
+
+                // Destinus
+        k_param_dst_ga_min_alt,
+        k_param_dst_dive_wp,
+        k_param_dst_gps_spoofed,
+        k_param_dst_vns_sol_stat,
+        k_param_dst_vns_sbg_logs,
+        k_param_dst_ga_enable,
+        k_param_dst_rbp_status,
     };
+
+    AP_Int16 dst_ga_min_alt;
+    AP_Int8 dst_dive_wp;
+    AP_Int8 dst_ga_enable;
+    AP_Int8 dst_gps_spoofed;
+    AP_Int32 dst_vns_sol_stat;
+    AP_Int32 dst_vns_sbg_logs;
+    AP_Int8 dst_rbp_status;
 
     AP_Int16 format_version;
 

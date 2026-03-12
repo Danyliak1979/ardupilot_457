@@ -12,6 +12,67 @@ const AP_Param::Info Plane::var_info[] = {
     // @User: Advanced
     GSCALAR(format_version,         "FORMAT_VERSION", 0),
 
+    // DESTINUS ////////////////////////////////////////
+
+
+    // @Param: DST_GA_MIN_ALT
+    // @DisplayName: Minumum altitude (m)
+    // @Description: [RANGEFINDER REQUIRED] Minimum altitude to keep, when rangefinder detects altitdue below this it will switch to GUIDED and pull up. Refer to rangefinder max range for maximum value, account for AOA correction.
+    // @Range: 10 120
+    // @Increment: 1
+    // @User: Standard
+    GSCALAR(dst_ga_min_alt, "DST_GA_MIN_ALT",  60),
+
+    // @Param: DST_DIVE_WP
+    // @DisplayName: Dive waypoint
+    // @Description: How many waypoints before the last one to switch to dive parameters. 0 = Dive parameters when switching to the last waypoint (in 5 WP mission switches to Dive parameters after passing WP 4 and heading for WP 5) 
+    // @Range: 0 2
+    // @Increment: 1
+    // @User: Standard
+    GSCALAR(dst_dive_wp, "DST_DIVE_WP",  0),
+
+    // @Param: DST_GPS_SPOOFED
+    // @DisplayName: GPS status
+    // @Description: 1 indicates that GPS is spoofed, 0 suggests that GPS spoofing is not detected  
+    // @Range: 0 1
+    // @Increment: 1
+    // @User: Standard
+    GSCALAR(dst_gps_spoofed, "DST_GPS_SPOOFED",  0),
+
+    // @Param: DST_GA_ENABLE
+    // @DisplayName: Enable Ground Avoidance
+    // @Description: 1 to enable ground avoidance, 0 to disable ground avoidance  
+    // @Range: 0 1
+    // @Increment: 1
+    // @User: Standard
+    GSCALAR(dst_ga_enable, "DST_GA_ENABLE",  1),
+
+    // @Param: DST_VNS_SOL_STAT
+    // @DisplayName: Status of VNS solution
+    // @Description: Bitmask
+    // @Range: -2147483648 2147483647
+    // @Increment: 1
+    // @User: Standard
+    GSCALAR(dst_vns_sol_stat, "DST_VNS_SOL_STAT",  0),
+
+    // @Param: DST_VNS_SBG_LOGS
+    // @DisplayName: SBG ECOM LOG STATUS
+    // @Description: TO ADD
+    // @Range: -2147483648 2147483647
+    // @Increment: 1
+    // @User: Standard
+    GSCALAR(dst_vns_sbg_logs, "DST_VNS_SBG_LOGS",  0),
+
+    // @Param: DST_RBP_STATUS
+    // @DisplayName: RBP Status
+    // @Description: TO ADD
+    // @Range: -2147483648 2147483647
+    // @Increment: 1
+    // @User: Standard
+    GSCALAR(dst_rbp_status, "DST_RBP_STATUS",  0),
+
+    ////////////////////////////////////////////////////
+
     // @Param: SYSID_THISMAV
     // @DisplayName: MAVLink system ID of this vehicle
     // @Description: Allows setting an individual MAVLink system id for this vehicle to distinguish it from others on the same network

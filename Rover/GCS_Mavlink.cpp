@@ -665,6 +665,47 @@ MAV_RESULT GCS_MAVLINK_Rover::handle_command_int_packet(const mavlink_command_in
 {
     switch (packet.command) {
 
+    case MAV_CMD_DO_AUX_FUNCTION: {
+        const int aux_func = (int)packet.param1;   // aux function ID
+        const int pos      = (int)packet.param2;   // 0=low,1=mid,2=high
+
+        if (aux_func == 250) {
+            if (plane.otb.is_initialized() && pos == 2) {
+                plane.otb.arm();
+                send_text(MAV_SEVERITY_INFO, "OTB: ARMED");
+                return MAV_RESULT_ACCEPTED;
+            }
+        }
+        else if (aux_func == 251) {
+            if (plane.otb.is_initialized() && pos == 2) {
+                plane.otb.disarm();
+                send_text(MAV_SEVERITY_INFO, "OTB: DISARMED");
+                return MAV_RESULT_ACCEPTED;
+            }
+        }
+        else if (aux_func == 252) {
+            if (plane.otb.is_initialized() && pos == 2) {
+                plane.otb.fire();
+                send_text(MAV_SEVERITY_INFO, "OTB: FIRED");
+                return MAV_RESULT_ACCEPTED;
+            }
+        }
+        else if (aux_func == 253) {
+            if (plane.otb.is_initialized() && pos == 2) {
+                plane.otb.bleed();
+                send_text(MAV_SEVERITY_INFO, "OTB: DISCHARGED");
+                return MAV_RESULT_ACCEPTED;
+            }
+        } else {
+			send_text(MAV_SEVERITY_INFO, "AUX FUNCTION %u", aux_func);
+            return MAV_RESULT_ACCEPTED;
+		}
+        send_text(MAV_SEVERITY_WARNING,
+                          "OTB: command received but OTB not initialised");
+        return MAV_RESULT_FAILED;
+    }
+    break;
+
     case MAV_CMD_DO_CHANGE_SPEED:
         // param1 : unused
         // param2 : new speed in m/s
